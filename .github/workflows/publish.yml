@@ -32,6 +32,8 @@ jobs:
 
       - name: Install
         uses: ./.github/composite-actions/install
+        with:
+          node-version: "^26.13.0"
 
       - name: Verify provenance attestations and signatures
         run: pnpm audit signatures

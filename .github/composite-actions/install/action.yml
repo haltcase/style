@@ -2,6 +2,9 @@ name: "Install"
 description: "Sets up Node, and installs dependencies"
 
 inputs:
+  node-version:
+    description: "Node.js version range to install"
+    required: false
   fetch-depth:
     default: "1"
     required: false
@@ -21,7 +24,8 @@ runs:
     - name: Set up Node
       uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
       with:
-        node-version-file: package.json
+        node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version == '' && 'package.json' || '' }}
         cache: pnpm
 
     - name: Install dependencies
